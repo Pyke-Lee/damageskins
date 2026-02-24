@@ -20,6 +20,7 @@ repositories {
 	google()
 	maven { url = uri("https://maven.pkg.jetbrains.space/public/p/compose/dev") }
 	maven { url = uri("https://jitpack.io") }
+	maven { url = uri('https://mcef-download.cinemamod.com/repositories/releases') }
 	maven {
 		name = "Ladysnake Mods"
 		url = 'https://maven.ladysnake.org/releases'
@@ -62,6 +63,10 @@ dependencies {
 
 	implementation("org.jetbrains.compose.material:material-icons-core:1.7.3")
 	include("org.jetbrains.compose.material:material-icons-core:1.7.3")
+
+	// MCEF
+	modCompileOnly "com.cinemamod:mcef:${project.mcef_version}"
+	modRuntimeOnly "com.cinemamod:mcef-fabric:${project.mcef_version}"
 }
 
 processResources {

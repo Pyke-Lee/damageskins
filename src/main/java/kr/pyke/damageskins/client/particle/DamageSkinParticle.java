@@ -9,6 +9,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.util.Mth;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -39,24 +40,23 @@ public class DamageSkinParticle extends Particle {
             return;
         }
 
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        RenderSystem.setShader(GameRenderer::getParticleShader);
         RenderSystem.setShaderTexture(0, skinData.texture());
-        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableCull();
 
-        GL11.glDisable(GL11.GL_DEPTH_TEST);
-        GL11.glDepthMask(false);
+        RenderSystem.enableDepthTest();
+        GL11.glDepthFunc(GL11.GL_ALWAYS);
+        GL11.glDepthMask(true);
 
         RenderSystem.enablePolygonOffset();
         RenderSystem.polygonOffset(-10000.0F, -10000.0F);
 
         Tesselator tesselator = Tesselator.getInstance();
         BufferBuilder builder = tesselator.getBuilder();
-
-        builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
+        builder.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);
 
         Vector3f camPos = camera.getPosition().toVector3f();
         float lerpX = (float) (Mth.lerp(partialTicks, xo, x) - camPos.x());
@@ -96,15 +96,16 @@ public class DamageSkinParticle extends Particle {
 
                 builder.vertex(lerpX + quad[j].x(), lerpY + quad[j].y(), lerpZ + quad[j].z())
                     .uv(u, v)
+                    .color(255, 255, 255, 255)
+                    .uv2(LightTexture.FULL_BRIGHT)
                     .endVertex();
             }
         }
 
         tesselator.end();
-
         RenderSystem.disablePolygonOffset();
         GL11.glDepthMask(true);
-        GL11.glEnable(GL11.GL_DEPTH_TEST);
+        GL11.glDepthFunc(GL11.GL_LEQUAL);
     }
 
     @Override

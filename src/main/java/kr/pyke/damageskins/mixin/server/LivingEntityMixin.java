@@ -1,7 +1,6 @@
 package kr.pyke.damageskins.mixin.server;
 
 import kr.pyke.damageskins.network.DamageSkinsPacket;
-import kr.pyke.damageskins.network.packet.s2c.S2C_SpawnDamageParticlePacket;
 import kr.pyke.damageskins.registry.component.ModComponents;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
