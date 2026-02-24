@@ -46,7 +46,7 @@ public class DataLoader implements SimpleSynchronousResourceReloadListener {
                 String path = resourceLocation.getPath();
                 String filename = path.substring(path.lastIndexOf('/') + 1, path.lastIndexOf('.'));
 
-                parseSkin(json, filename);
+                parseSkin(resourceManager, json, filename);
             }
             catch (Exception e) { DamageSkins.LOGGER.error("Failed to load Damage Skin: {}", resourceLocation, e); }
         }
@@ -54,7 +54,7 @@ public class DataLoader implements SimpleSynchronousResourceReloadListener {
         DamageSkins.LOGGER.info("Loaded {} Damage Skins: {}", DAMAGE_SKINS.size(), DAMAGE_SKINS.keySet());
     }
 
-    private void parseSkin(JsonObject json, String skinID) {
+    private void parseSkin(ResourceManager resourceManager, JsonObject json, String skinID) {
         String displayName = GsonHelper.getAsString(json, "displayname", "Unknown Skin");
         String texturePath = GsonHelper.getAsString(json, "texture", "default.png");
         String creator = GsonHelper.getAsString(json, "creator", "Unknown Creator");
@@ -63,7 +63,7 @@ public class DataLoader implements SimpleSynchronousResourceReloadListener {
         if (texturePath.contains(":")) { textureLocation = new ResourceLocation(texturePath); }
         else { textureLocation = new ResourceLocation(DamageSkins.MOD_ID, "textures/skin/" + texturePath); }
 
-        DamageSkinData skinData = new DamageSkinData(skinID, displayName, textureLocation, creator);
+        DamageSkinData skinData = DamageSkinData.create(resourceManager, skinID, displayName, textureLocation, creator);
         DAMAGE_SKINS.put(skinID, skinData);
     }
 

@@ -32,6 +32,7 @@ public class DamageSkinsPacket {
         buf.writeDouble(target.getZ());
         buf.writeFloat(amount);
         buf.writeUtf(skinID);
+        buf.writeInt(target.getId());
 
         if (target.level() instanceof ServerLevel) {
             for (ServerPlayer player : PlayerLookup.tracking(target)) {
